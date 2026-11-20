@@ -64,7 +64,10 @@
   .i2p-card:hover{box-shadow:0 6px 18px rgba(15,36,68,.10)}
   .i2p-card.dragging{opacity:.35} .i2p-card.target{box-shadow:0 0 0 2px var(--blue), 0 6px 18px rgba(37,99,235,.18)}
   .i2p-thumb{position:relative; height:128px; display:grid; place-items:center; background:#eef1f6; border-radius:8px; overflow:hidden}
-  .i2p-thumb img{max-width:100%; max-height:100%; object-fit:contain; pointer-events:none}
+  .i2p-thumb img{max-width:100%; max-height:100%; object-fit:contain; pointer-events:none; transition:transform .18s}
+  .i2p-thumb img.sw{max-width:128px; max-height:112px}  /* turned sideways: swap the limits so it still fits */
+  .i2p-rot{color:var(--teal)} .i2p-rot:hover{background:#e9f6f5; border-color:#a8d8d4}
+  @media (prefers-reduced-motion:reduce){ .i2p-thumb img{transition:none} }
   .i2p-num{position:absolute; left:6px; top:6px; min-width:22px; height:22px; padding:0 6px; border-radius:7px; background:var(--navy); color:#fff; font-size:11.5px; font-weight:800; display:grid; place-items:center; box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .i2p-pdf{font-weight:800; color:var(--red); border:2px solid var(--red); border-radius:6px; padding:4px 8px; font-size:13px; background:#fff}
   .i2p-name{font-size:12px; font-weight:600; color:var(--ink); margin:8px 2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -73,9 +76,9 @@
   .i2p-ib svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
   .i2p-ib:hover{background:#f3f5f9; border-color:#c9d2de} .i2p-ib:disabled{opacity:.35; cursor:default; background:#fff; border-color:var(--line)}
   .i2p-dl{margin-left:auto; width:34px; color:var(--blue); border-color:#cfdcf7; background:var(--tint)} .i2p-dl:hover{background:#dce7fd; border-color:#b9cdf0}
-  .i2p-x{position:absolute; top:-9px; right:-9px; width:24px; height:24px; padding:0; border-radius:50%; border:1px solid var(--line); background:#fff; color:#55607a; display:grid; place-items:center; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.18)}
-  .i2p-x svg{width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2.6; stroke-linecap:round}
-  .i2p-x:hover{background:var(--red); color:#fff; border-color:var(--red)}
+  .i2p-x{position:absolute; top:-9px; right:-9px; width:24px; height:24px; padding:0; border-radius:50%; border:2px solid #fff; background:var(--red); color:#fff; display:grid; place-items:center; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .i2p-x svg{width:11px; height:11px; stroke:currentColor; fill:none; stroke-width:3; stroke-linecap:round}
+  .i2p-x:hover{background:#b31b25}
 
   .options{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:12px 0 0; padding:9px 12px; background:var(--tray); border:1px solid var(--line); border-radius:12px; font-size:13.5px}
   .options label{display:flex; align-items:center; gap:8px; color:var(--muted); font-weight:600}
@@ -152,6 +155,53 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudf
 (function(){
 "use strict";
 const PDFDocument = (window.PDFLib||{}).PDFDocument;   // if the library failed to load, the page still works and says so when you try to convert
+
+/* Locked PDFs. Many government forms (IRCC, CRA…) are encrypted with an "owner password": anyone can
+   open and fill them, but the file itself is encrypted, and pdf-lib refuses to edit encrypted files.
+   When that happens Majd unlocks a copy in the browser (only files that open without a password) using
+   a pdf-lib fork that can decrypt, loaded only when a locked file actually turns up. Nothing is uploaded. */
+const UNLOCK_LIB_URL="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js";
+let unlockLibP=null;
+function loadUnlockLib(){
+  if(unlockLibP) return unlockLibP;
+  unlockLibP=new Promise((res,rej)=>{
+    const keep=window.PDFLib, s=document.createElement("script"); s.src=UNLOCK_LIB_URL;
+    s.onload=()=>{ const lib=window.PDFLib; window.PDFLib=keep; (lib && lib!==keep) ? res(lib) : rej(new Error("unlock helper missing")); };
+    s.onerror=()=>{ window.PDFLib=keep; unlockLibP=null; rej(new Error("Couldn't load the unlock helper — check your connection.")); };
+    document.head.appendChild(s);
+  });
+  return unlockLibP;
+}
+function pdfLooksEncrypted(bytes){
+  // "/Encrypt" sits in the trailer (or the cross-reference stream) of every encrypted PDF
+  const pat=[47,69,110,99,114,121,112,116]; // "/Encrypt"
+  outer: for(let i=0, n=bytes.length-pat.length; i<=n; i++){
+    if(bytes[i]!==47) continue;
+    for(let k=1;k<pat.length;k++) if(bytes[i+k]!==pat[k]) continue outer;
+    return true;
+  }
+  return false;
+}
+async function unlockPdfBytes(bytes){
+  if(!pdfLooksEncrypted(bytes)) return bytes;
+  try{ await PDFLib.PDFDocument.load(bytes,{updateMetadata:false}); return bytes; } // not actually encrypted
+  catch(e){ if(!/encrypt/i.test(e&&e.message||"")) return bytes; }
+  const lib=await loadUnlockLib();
+  const d=await lib.PDFDocument.load(bytes,{password:"",updateMetadata:false});
+  const ctx=d.context, N=n=>lib.PDFName.of(n);
+  // drop what only made sense in the encrypted file: the /Encrypt dictionary, the old object and
+  // cross-reference streams (already unpacked) and anything unreadable
+  for(const [ref,obj] of ctx.enumerateIndirectObjects()){
+    if(obj instanceof lib.PDFInvalidObject){ ctx.delete(ref); continue; }
+    const dict = obj instanceof lib.PDFDict ? obj : (obj && obj.dict instanceof lib.PDFDict ? obj.dict : null);
+    if(!dict) continue;
+    const type=dict.get(N("Type")), filter=dict.get(N("Filter"));
+    if(type===N("XRef") || type===N("ObjStm") || (filter===N("Standard") && dict.has(N("O")) && dict.has(N("U")))) ctx.delete(ref);
+  }
+  if(ctx.trailerInfo) delete ctx.trailerInfo.Encrypt;
+  return await d.save({useObjectStreams:false});
+}
+const LOCKED_MSG_UNUSED="This PDF is locked with a password, so Majd can't change it. Open it, use Print → Save as PDF, then edit the new copy.";
 const $=s=>document.querySelector(s);
 const el=(t,c)=>{ const e=document.createElement(t); if(c) e.className=c; return e; };
 let toastT=null;
@@ -206,9 +256,12 @@ function i2pMove(id,to){
 const I2P_ICON={
   left:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
   right:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  rot:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>',
   down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>',
   x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
+// turn a card's picture to show how the page will come out
+function i2pShowRot(im,rot){ rot=rot||0; im.style.transform=rot?"rotate("+rot+"deg)":""; im.classList.toggle("sw", rot===90||rot===270); }
 function i2pRender(){
   const grid=$("#i2pGrid"), n=i2pItems.length;
   $("#i2pCount").textContent = n ? (n+" of "+I2P_MAX+" files") : ("Up to "+I2P_MAX+" files");
@@ -218,7 +271,7 @@ function i2pRender(){
   i2pItems.forEach((it,i)=>{
     const c=el("div","i2p-card"); c.draggable=true;
     const th=el("div","i2p-thumb");
-    if(it.thumb){ const im=el("img"); im.src=it.thumb; im.alt=""; th.appendChild(im); }
+    if(it.thumb){ const im=el("img"); im.src=it.thumb; im.alt=""; i2pShowRot(im,it.rot); th.appendChild(im); }
     else { const b=el("span","i2p-pdf"); b.textContent="PDF"; th.appendChild(b); }
     th.dataset.id=it.id;
     const num=el("span","i2p-num"); num.textContent=i+1; num.title="Page order"; th.appendChild(num);
@@ -227,7 +280,9 @@ function i2pRender(){
     const l=el("button","i2p-ib"); l.innerHTML=I2P_ICON.left; l.title="Move earlier"; l.setAttribute("aria-label","Move earlier"); l.disabled=i===0; l.onclick=()=>i2pMove(it.id,i-1);
     const r=el("button","i2p-ib"); r.innerHTML=I2P_ICON.right; r.title="Move later"; r.setAttribute("aria-label","Move later"); r.disabled=i===i2pItems.length-1; r.onclick=()=>i2pMove(it.id,i+1);
     const dl=el("button","i2p-ib i2p-dl"); dl.innerHTML=I2P_ICON.down; dl.title="Download this one as a PDF"; dl.setAttribute("aria-label","Download as PDF"); dl.onclick=()=>i2pDownloadOne(it);
-    tools.append(l,r,dl);
+    const ro=el("button","i2p-ib i2p-rot"); ro.innerHTML=I2P_ICON.rot; ro.title="Rotate right"; ro.setAttribute("aria-label","Rotate right");
+    ro.onclick=()=>{ it.rot=((it.rot||0)+90)%360; const im=th.querySelector("img"); if(im) i2pShowRot(im,it.rot); };
+    tools.append(l,r,ro,dl);
     const x=el("button","i2p-x"); x.innerHTML=I2P_ICON.x; x.title="Remove"; x.setAttribute("aria-label","Remove");
     x.onclick=()=>{ if(it.thumb) URL.revokeObjectURL(it.thumb); i2pItems=i2pItems.filter(y=>y!==it); i2pRender(); };
     c.append(th,nm,tools,x);
@@ -267,7 +322,8 @@ function i2pJpegOrientation(u8){
 // "Smaller file" (default): photos are kept at print quality (up to 2500px on the long side, about
 // 300 dpi on a letter page) and re-compressed if they are big; small images and drawings are left as
 // they are. "Original": every file goes in untouched.
-async function i2pImageData(file){
+async function i2pImageData(file, rot){
+  rot=rot||0;
   const raw=new Uint8Array(await file.arrayBuffer());
   const isJpg = raw[0]===0xFF&&raw[1]===0xD8, isPng = raw[0]===0x89&&raw[1]===0x50;
   const orient = isJpg ? i2pJpegOrientation(raw) : 1;
@@ -278,8 +334,20 @@ async function i2pImageData(file){
   const w=bmp.width, h=bmp.height;   // upright size
   const MAXS = compact ? 2500 : 4096;
   const big = raw.length > 1_200_000 || Math.max(w,h) > MAXS;
-  if(isJpg && orient===1 && !(compact && big)){ bmp.close&&bmp.close(); return {kind:"jpg", bytes:raw, w, h}; }
-  if(isPng && !(compact && raw.length > 600_000)){ bmp.close&&bmp.close(); return {kind:"png", bytes:raw, w, h}; }
+  if(!rot && isJpg && orient===1 && !(compact && big)){ bmp.close&&bmp.close(); return {kind:"jpg", bytes:raw, w, h}; }
+  if(!rot && isPng && !(compact && raw.length > 600_000)){ bmp.close&&bmp.close(); return {kind:"png", bytes:raw, w, h}; }
+  if(rot){ // turned by the user: redraw the picture rotated (PNG stays lossless)
+    const sc=Math.min(1, MAXS/Math.max(w,h)), sw=Math.max(1,Math.round(w*sc)), sh=Math.max(1,Math.round(h*sc));
+    const side=rot===90||rot===270, cw=side?sh:sw, ch=side?sw:sh;
+    const cv=document.createElement("canvas"); cv.width=cw; cv.height=ch;
+    const cx=cv.getContext("2d");
+    if(!isPng){ cx.fillStyle="#fff"; cx.fillRect(0,0,cw,ch); }
+    cx.translate(cw/2,ch/2); cx.rotate(rot*Math.PI/180); cx.drawImage(bmp,-sw/2,-sh/2,sw,sh);
+    bmp.close&&bmp.close();
+    const asPng = isPng && !(compact && raw.length > 600_000);
+    const blob=await new Promise(res=>cv.toBlob(res, asPng?"image/png":"image/jpeg", compact ? 0.82 : 0.92));
+    return {kind:asPng?"png":"jpg", bytes:new Uint8Array(await blob.arrayBuffer()), w:cw, h:ch};
+  }
   const sc=Math.min(1, MAXS/Math.max(w,h));
   const cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
   const cv=document.createElement("canvas"); cv.width=cw; cv.height=ch;
@@ -290,7 +358,7 @@ async function i2pImageData(file){
 }
 const i2pFmtSize=b=> b<1024*1024 ? Math.max(1,Math.round(b/1024))+" KB" : (b/1048576).toFixed(b<10*1048576?1:0)+" MB";
 async function i2pPlaceImage(out, it, size, m){
-  const d=await i2pImageData(it.file);
+  const d=await i2pImageData(it.file, it.rot);
   const img = d.kind==="png" ? await out.embedPng(d.bytes) : await out.embedJpg(d.bytes);
   let pw,ph;
   if(size==="fit"){ const s=Math.min(0.75, 842/Math.max(d.w,d.h)); pw=d.w*s+2*m; ph=d.h*s+2*m; }
@@ -306,8 +374,9 @@ async function i2pBuild(items, progress){
   for(let k=0;k<items.length;k++){
     const it=items[k]; if(progress) progress(k+1);
     if(it.kind==="pdf"){
-      const src=await PDFDocument.load(new Uint8Array(await it.file.arrayBuffer()),{ignoreEncryption:true});
-      (await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p));
+      let pb=new Uint8Array(await it.file.arrayBuffer()); try{ pb=await unlockPdfBytes(pb); }catch(e){ console.warn("unlock failed",e); }
+      const src=await PDFDocument.load(pb,{ignoreEncryption:true});
+      (await out.copyPages(src,src.getPageIndices())).forEach(p=>{ if(it.rot) p.setRotation(PDFLib.degrees(((p.getRotation().angle||0)+it.rot)%360)); out.addPage(p); });
     } else await i2pPlaceImage(out, it, size, m);
   }
   return await out.save();
@@ -325,13 +394,13 @@ async function i2pThumbPdf(item){
     item.thumb=cv.toDataURL("image/jpeg",0.82); doc.destroy&&doc.destroy();
     if(!i2pItems.includes(item)) return;
     const th=document.querySelector('.i2p-thumb[data-id="'+item.id+'"]');
-    if(th){ const b=th.querySelector(".i2p-pdf"); if(b) b.remove(); const im=el("img"); im.src=item.thumb; im.alt=""; th.prepend(im); }
+    if(th){ const b=th.querySelector(".i2p-pdf"); if(b) b.remove(); const im=el("img"); im.src=item.thumb; im.alt=""; i2pShowRot(im,item.rot); th.prepend(im); }
   }catch(_){ /* keep the PDF badge */ }
 }
 async function i2pDownloadOne(it){
   busy(true);
   try{
-    const bytes = it.kind==="pdf" ? new Uint8Array(await it.file.arrayBuffer()) : await i2pBuild([it]);
+    const bytes = (it.kind==="pdf" && !it.rot) ? new Uint8Array(await it.file.arrayBuffer()) : await i2pBuild([it]);
     i2pSave(bytes, i2pBaseName(it.name)+".pdf", "application/pdf");
   }catch(err){ console.error(err); toast("Couldn't convert that file.",true); }
   finally{ busy(false); }
@@ -352,7 +421,7 @@ async function i2pRun(mode){ // "combine" | "open" | "each"
       for(let k=0;k<total;k++){
         go.textContent="Converting "+(k+1)+" of "+total+"…";
         const it=items[k];
-        const bytes = it.kind==="pdf" ? new Uint8Array(await it.file.arrayBuffer()) : await i2pBuild([it]);
+        const bytes = (it.kind==="pdf" && !it.rot) ? new Uint8Array(await it.file.arrayBuffer()) : await i2pBuild([it]);
         let name=i2pBaseName(it.name); if(used[name]) name+="-"+(++used[name]); else used[name]=1;
         files.push({name:name+".pdf", bytes});
       }
