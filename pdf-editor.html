@@ -512,6 +512,33 @@
   .privacy{margin-top:18px; font-size:11.5px; color:var(--muted); display:flex; align-items:center; justify-content:center; gap:6px}
   .privacy svg{width:13px; height:13px; stroke:var(--ok); fill:none; stroke-width:2}
 
+  /* ---------- Start screen (modern) ---------- */
+  .empty{background:linear-gradient(180deg,#f7f9fc 0%,#eef2f8 100%); overflow:auto; place-items:start center; padding:42px 24px}
+  .start{width:min(1040px,100%); display:flex; flex-direction:column; align-items:stretch}
+  .drop{width:auto; border:2px dashed #c9d5e6; border-radius:20px; padding:44px 30px 30px; box-shadow:0 10px 30px rgba(15,36,68,.07); background:#fff}
+  .drop:hover{border-color:#9fb4d3}
+  .drop.dragover{border-color:#ffcb05; background:#fffdf3}
+  .drop-ic{width:68px; height:68px; margin:0 auto 18px; border-radius:20px; background:#0f2444; display:grid; place-items:center; box-shadow:0 8px 20px rgba(15,36,68,.22)}
+  .drop-ic svg{width:30px; height:30px; stroke:#ffcb05; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .drop h1{font-size:28px; letter-spacing:-.02em; margin:0 0 8px; color:#0c1730; font-weight:800}
+  .drop p{font-size:15px; margin:0 0 24px; color:#5b6880}
+  .drop .cta{display:inline-flex; align-items:center; gap:9px; background:#2563eb; color:#fff; border-radius:12px; padding:14px 30px; font-size:15px; font-weight:700; box-shadow:0 6px 16px rgba(37,99,235,.3); transition:transform .1s, box-shadow .1s, background .1s}
+  .drop .cta:hover{background:#1d4fd8; transform:translateY(-1px); box-shadow:0 10px 22px rgba(37,99,235,.35)}
+  .drop .cta svg{width:18px; height:18px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .drop .privacy{margin-top:22px; font-size:12.5px; color:#5b6880}
+  .drop .privacy svg{width:15px; height:15px; stroke:#1f9d4d; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .quick-h{margin:30px 4px 12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7b879c}
+  .quick{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  @media (max-width:1000px){ .quick{grid-template-columns:repeat(2,1fr)} }
+  .topbar #navRemoveBgBtn{display:none !important}   /* lives on the start screen now; selected images keep "Remove background" in their own bar */
+  .quick button{display:grid; grid-template-columns:44px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-align:left; background:#fff; border:1px solid #e2e8f1; border-radius:14px; padding:14px; cursor:pointer; font-family:inherit; transition:border-color .12s, box-shadow .12s, transform .12s}
+  .quick button:hover{border-color:var(--c); box-shadow:0 8px 20px rgba(15,36,68,.08); transform:translateY(-2px)}
+  .quick button svg{grid-row:1/3; width:44px; height:44px; padding:11px; box-sizing:border-box; border-radius:12px; background:var(--t); stroke:var(--c); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .quick b{font-size:14.5px; color:#16223f}
+  .quick span{font-size:12.5px; color:#6b778c; margin-top:2px}
+  @media (max-width:720px){ .quick{grid-template-columns:repeat(2,1fr)} .drop h1{font-size:23px} }
+  @media (max-width:440px){ .quick{grid-template-columns:1fr} }
+
   /* ---------- Signature modal ---------- */
   .modal-bg{position:fixed; inset:0; background:rgba(12,20,38,.5); z-index:100; display:grid; place-items:center; padding:20px}
   .modal{background:#fff; border-radius:var(--r-lg); width:min(560px,94vw); border:1px solid var(--line); box-shadow:0 20px 50px rgba(10,18,36,.28); overflow:hidden}
@@ -641,6 +668,12 @@
   .pgsize-row{display:flex; gap:8px} .pgsize-row .lbtn{flex:1; justify-content:center}
   .pgsize-hint{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.4}
   .restore-bar.oversize svg{stroke:#c0392b}
+  /* Home = start over with a new document — coloured so it's easy to find */
+  .topbar #homeBtn{background:#ffcb05; color:#0f2444; border:1px solid #f0bd00; border-radius:8px; font-weight:700; padding:7px 14px; gap:6px}
+  .topbar #homeBtn .lbl{display:inline !important}
+  .topbar #homeBtn:hover{background:#ffd633; box-shadow:0 2px 8px rgba(255,203,5,.45)}
+  .topbar #homeBtn svg{stroke:#0f2444}
+  @media (max-width:600px){ .topbar #homeBtn .lbl{display:none !important} .topbar #homeBtn{padding:7px 9px} }
   .restore-bar{
     position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
     background:#fff; border:1px solid var(--line); box-shadow:0 12px 36px rgba(16,24,40,.18);
@@ -1136,7 +1169,7 @@
     <select id="zoomPreset" title="Zoom options" aria-label="Zoom options"><option value="fit-width">Fit width</option><option value="fit-page">Fit page</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>
   </div>
   <button class="tbtn hide" id="pagesBtn" title="Show or hide the page list"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></span><span class="lbl">&nbsp;Pages</span></button>
-  <button class="tbtn" id="homeBtn" title="Start over — back to the home screen"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="lbl">&nbsp;Home</span></button>
+  <button class="tbtn" id="homeBtn" title="Start over — back to the home screen"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="lbl">Home</span></button>
   <button class="tbtn" id="organizeTop" disabled title="Organize pages — reorder, rotate, delete"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="lbl">&nbsp;Organize</span></button>
   <button class="tbtn" id="scanBtn" title="Scan a document with your camera"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span class="lbl">&nbsp;Scan</span></button>
   <button class="tbtn" id="readerBtn" title="Open a PDF in the Reader — views government XFA forms"><span class="ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span class="lbl">&nbsp;Reader</span></button>
@@ -1166,7 +1199,7 @@
 <!-- id/class chosen so ad-block lists that hide "body > div#toolbar" or div[class="toolbar"] leave it alone -->
 <div class="toolbar majd-tools" id="majdTools" style="display:none">
   <div class="toolgroup">
-  <button class="tool active" data-tool="select"><svg viewBox="0 0 24 24"><path d="M4 4l7 16 2-7 7-2z"/></svg><span>Select</span></button>
+  <button class="tool" data-tool="select" title="Select and move things without editing text"><svg viewBox="0 0 24 24"><path d="M4 4l7 16 2-7 7-2z"/></svg><span>Select</span></button>
   <button class="tool" id="textBtn"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg><span>Text</span><svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   <button class="tool" data-tool="link" title="Add or change links"><svg viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 015 5l-1 1"/><path d="M13 18l-1 1a4 4 0 01-5-5l1-1"/></svg><span>Links</span></button>
   <button class="tool" id="formsBtn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Forms</span><svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1238,8 +1271,6 @@
 
 <!-- Text dropdown -->
 <div class="menu hide" id="textMenu">
-  <button class="mitem" data-act="add-text"><span class="mi">IA</span> Add text</button>
-  <button class="mitem" data-act="edit-text"><svg class="gi" viewBox="0 0 24 24"><path d="M4 7h8M4 12h6"/><path d="M14 15l5-5 3 3-5 5-3.4.7z"/></svg> Edit existing text</button>
   <button class="mitem" data-act="find-replace"><svg class="gi" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg> Find &amp; replace</button>
 </div>
 
@@ -1466,16 +1497,25 @@
 </div>
 
 <div class="empty" id="empty">
-  <div class="drop" id="drop">
-    <svg class="drop-logo" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="15.5" fill="#0f2444"/>
-      <path d="M9 23 L9 9 L16 16.6 L23 9 L23 23" fill="none" stroke="#ffcb05" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-    </svg>
-    <h1>Edit, sign &amp; fill any PDF</h1>
-    <p>Open a file to add text, fill forms, redact, whiteout, highlight, images,<br>drawings and signatures — then download the finished PDF.</p>
-    <button class="cta" id="openBtn2">Choose a PDF</button>
-    <button class="i2p-link" id="i2pBtn2">or combine images into one PDF (up to 30)</button>
-    <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3 7-7 9-4-2-7-4-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> PDF processing stays in your browser. The app loads its code and fonts from external CDNs.</div>
+  <div class="start">
+    <div class="drop" id="drop">
+      <div class="drop-ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></div>
+      <h1>Edit, sign &amp; fill any PDF</h1>
+      <p>Drop a PDF here, or choose one from your computer.</p>
+      <button class="cta" id="openBtn2"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>Choose a PDF</button>
+      <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3 7-7 9-4-2-7-4-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Your PDF stays on your computer — nothing is uploaded.</div>
+    </div>
+    <div class="quick-h">Or start with</div>
+    <div class="quick">
+      <button data-start="edit" style="--c:#2563eb;--t:#e8f0fe"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><b>Edit text</b><span>Change words right on the page</span></button>
+      <button data-start="sign" style="--c:#c98a00;--t:#fff6d6"><svg viewBox="0 0 24 24"><path d="M3 17c3-1 4-9 7-9s0 9 3 9 3-4 5-4 2 2 3 2"/><path d="M3 21h18"/></svg><b>Fill &amp; sign</b><span>Forms, dates and signatures</span></button>
+      <button data-start="i2p" style="--c:#7c4dcc;--t:#f1eafd"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="13" rx="2"/><path d="M3 15l4-4 4 4 2-2 3 3"/><path d="M8 3h11a2 2 0 012 2v11"/></svg><b>Images to PDF</b><span>Combine photos into one file</span></button>
+      <button data-start="scan" style="--c:#2f9790;--t:#e3f4f2"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M4 12h16"/></svg><b>Scan</b><span>Use your camera</span></button>
+      <button data-start="organize" style="--c:#d9822b;--t:#fdeedd"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>Organize pages</b><span>Reorder, rotate, delete</span></button>
+      <button data-start="compress" style="--c:#d14b6a;--t:#fde8ed"><svg viewBox="0 0 24 24"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg><b>Compress</b><span>Make the file smaller</span></button>
+      <button data-start="removebg" style="--c:#0e8fb8;--t:#e2f5fb"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Remove background</b><span>Erase the background of a photo</span></button>
+      <button data-start="reader" style="--c:#4b5b78;--t:#eceff5"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2z"/><path d="M22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg><b>Reader</b><span>Open government (XFA) forms</span></button>
+    </div>
   </div>
 </div>
 
@@ -2016,6 +2056,22 @@ if(window.ResizeObserver){ const ro=new ResizeObserver(()=>layout()); ["#topbar"
 /* ---------------- file loading ---------------- */
 $("#openBtn").onclick = $("#openBtn2").onclick = ()=> $("#fileInput").click();
 $("#scanBtn").onclick = ()=> window.open("scanner.html","_blank");
+/* start-screen shortcuts: some open their own tool, the rest pick a PDF and then jump to the right place */
+function runStartAct(act){
+  if(act==="sign"){ const b=$("#signBtn"); if(b) b.click(); }
+  else if(act==="organize"){ const b=$("#organizeBtn"); if(b) b.click(); }
+  else if(act==="compress"){ const b=$("#toolsNav"); if(b){ b.click(); setTimeout(()=>{ const t=document.querySelector('.tm-tile[data-tt="compress"]'); if(t) t.click(); },60); } }
+}
+document.querySelectorAll(".quick [data-start]").forEach(b=>b.onclick=()=>{
+  const act=b.dataset.start;
+  if(act==="i2p"){ $("#i2pBtn").click(); return; }
+  if(act==="scan"){ $("#scanBtn").click(); return; }
+  if(act==="removebg"){ showRemoveWorkspace(); return; }
+  if(act==="reader"){ $("#readerBtn").click(); return; }
+  if(act==="compress"){ window.open("compress.html","_blank"); return; }
+  window.__startAct = act==="edit" ? null : act;
+  $("#fileInput").click();
+});
 $("#readerBtn").onclick = ()=> $("#readerPick").click();
 $("#readerPick").onchange = async (e)=>{
   const f=e.target.files[0]; e.target.value="";
@@ -2031,7 +2087,7 @@ $("#readerNav").onclick = ()=> window.open("reader.html","_blank");
 function showFab(on){ const f=$("#fabDownload"); if(f) f.classList.toggle("show", !!on && !!pdfDoc); }
 $("#fabDownload").onclick = ()=> exportPdf();
 function goHome(){
-  if(pdfDoc && !confirm("Go back to the start screen? Anything you haven't downloaded will be lost.")) return;
+  if(pdfDoc && (annos.length || hIndex>0) && !confirm("Start over with a new document? Changes you haven't downloaded will be lost.")) return;
   try{ if(pageObserver){ pageObserver.disconnect(); pageObserver=null; } }catch(e){}
   pdfDoc=null; originalBytes=null; pages=[]; annos=[]; selected=null; fieldMeta={}; history=[]; hIndex=-1; nextId=1; docDefaultFont="courier";
   docMeta={title:"",author:"",subject:"",keywords:""}; exportMode="standard"; const er=document.querySelector('input[name="exportMode"][value="standard"]'); if(er) er.checked=true;
@@ -2125,6 +2181,7 @@ async function loadDoc(bytes, name){
     layout();
     snapshot();
     setTool("edittext");          // opens ready to edit the PDF's own text (like Sejda)
+    if(window.__startAct){ const act=window.__startAct; window.__startAct=null; setTimeout(()=>runStartAct(act),350); }
     showFab(true);
     offerPageSizeFix();
   }catch(err){
@@ -2323,7 +2380,15 @@ async function replaceLineWithText(rec, hit, text, enter){
   annos.push(tx); renderAnno(tx);
   let ok=false;
   try{ const found=await refreshHiddenText(rec); const k=replacedOn(rec.index).indexOf(tx.replaces); ok=found.has(k); }catch(e){ console.warn("edit text",e); }
-  if(!ok){ delete tx.replaces; await refreshHiddenText(rec).catch(()=>{}); coverLine(rec, hit, col); }
+  if(!ok){
+    delete tx.replaces; await refreshHiddenText(rec).catch(()=>{});
+    // the words can't be taken out of this PDF, so they get covered instead — and the cover
+    // must sit UNDER the new text box, never on top of it (it used to hide what you typed)
+    const wo=coverLine(rec, hit, col);
+    const i=annos.indexOf(wo), j=annos.indexOf(tx);
+    if(i>j){ annos.splice(i,1); annos.splice(j,0,wo); }
+    if(wo._node && tx._node && wo._node.parentNode===tx._node.parentNode) tx._node.parentNode.insertBefore(wo._node, tx._node);
+  }
   if(enter){ select(tx); enterEdit(tx); }
   return tx;
 }
@@ -3388,6 +3453,8 @@ document.querySelectorAll("#woSeg button").forEach(b=>b.addEventListener("click"
 let wordStamp={word:"DRAFT",color:"#d1242f",rot:-15};
 let radioGroupSeq=1, radioOptSeq=0, curRadioGroup="choice1", formEditMode=false;
 function setTool(t, opts){
+  // Select and Text are one mode (like Sejda): click text to type, drag to move, click blank paper to add text
+  if(t==="text") t="edittext";
   tool=t;
   tools.forEach(b=>b.classList.toggle("active",b.dataset.tool===t));
   $("#formsBtn").classList.toggle("active", t==="stamp"||t==="wstamp"||t.startsWith("field-"));
@@ -3409,7 +3476,7 @@ function setTool(t, opts){
   $("#pages").classList.toggle("tooling", t!=="select");
   $("#pages").classList.toggle("edit-mode", t==="edittext");
   if(t==="image" && !(opts&&opts.skipPick)) $("#imgInput").click();
-  if(t==="edittext") toast("Click any text to change it. Delete all of it to remove it from the page.");
+  if(t==="edittext" && !window.__editHint){ window.__editHint=1; toast("Click any text to change it, drag it to move it, or click empty space to add new text."); }
   if(t==="whiteout") toast(whiteoutMode==="smart" ? "Drag over what to cover. Keep background removes only the ink — switch to Solid white above for a plain box." : "Drag over what to cover. Solid white paints a plain box — switch to Keep background above to keep the paper's look.");
   refreshCtx();
 }
@@ -3443,10 +3510,10 @@ function wireDropdown(btnId, menuId, onAct){
   menu.querySelectorAll("[data-act]").forEach(b=> b.onclick=()=>{ hide(); onAct(b.dataset.act); });
 }
 wireDropdown("textBtn","textMenu", act=>{
-  if(act==="add-text") setTool("text");
-  else if(act==="edit-text") setTool("edittext");
-  else if(act==="find-replace") openFindReplace();
+  if(act==="find-replace") openFindReplace();
 });
+{ const tb=$("#textBtn"), open=tb.onclick;
+  tb.onclick=e=>{ if(e.target.closest(".caret")) return open(e); e.stopPropagation(); $("#textMenu").classList.add("hide"); setTool("edittext"); }; }
 wireDropdown("annotateBtn","annotateMenu", act=>{
   if(act==="highlight") setTool("highlight");
   else if(act==="draw") setTool("draw");
@@ -3828,7 +3895,7 @@ function mapPdfFont(raw){
   const bold = /bold|black|heavy|semibold|[6-9]00/.test(n);
   const italic = /italic|oblique/.test(n);
   let key="helv";
-  if(/calibri/.test(n)) key="carlito";
+  if(/calibri|carlito/.test(n)) key="carlito";
   else if(/cambria/.test(n)) key="caladea";
   else if(/georgia/.test(n)) key="gelasio";
   else if(/times|tnr|timesnewroman/.test(n)) key="tinos";
@@ -4063,6 +4130,18 @@ function caretAtPoint(ed, cx, cy){
   if(!r || !ed.contains(r.startContainer)) return false;
   const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); return true;
 }
+// a new text box at a spot on the page, starting with "Type your text" selected (like Sejda)
+function newTextAt(rec,start){
+  const a=makeAnno({type:"text",page:rec.index,x:start.x,y:start.y,w:180,h:0,
+                    fontSize:+fontRange.value,color:textColor(),font:docDefaultFont,bold:false,italic:false,text:""});
+  annos.push(a); renderAnno(a);
+  enterEdit(a);
+  { const ed=a._edit; a._ph=true; ed.textContent="Type your text";
+    const selAll=()=>{ if(!a._ph||!a._editing) return; const r=document.createRange(); r.selectNodeContents(ed); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); };
+    selAll(); requestAnimationFrame(selAll);
+    ed.addEventListener("input",()=>{ a._ph=false; }, {once:true}); positionTextbar(); }
+  snapshot(); return a;
+}
 async function handleEditText(rec, pt, cx, cy){
   busy(true);
   let lines;
@@ -4071,7 +4150,15 @@ async function handleEditText(rec, pt, cx, cy){
   busy(false);
   // only words right under the pointer (the ones with the dotted outline); a click on blank paper just deselects
   const hit = lineUnder(rec, pt);
-  if(!hit){ discardIfEmptyText(selected); select(null); return; }
+  if(!hit){
+    if(selected){                     // clicking away just gets you out of the text box / selection
+      const was=selected; if(was._edit) was._edit.blur();
+      discardIfEmptyText(was); select(null); return;
+    }
+    const sh=hitStroke(rec.index,pt.x,pt.y);   // a pen stroke → pick it up
+    if(sh){ select(sh); return; }
+    newTextAt(rec,pt); return;        // empty paper → new text, like Sejda
+  }
   busy(true);
   try{ const tx=await replaceLineWithText(rec, hit, hit.text, true);
     if(tx && tx._edit){ caretAtPoint(tx._edit,cx,cy); requestAnimationFrame(()=>{ if(tx._editing) caretAtPoint(tx._edit,cx,cy); }); }
@@ -4119,7 +4206,32 @@ function bindPage(rec){
       }
       e.preventDefault();   // keep the browser from moving focus/caret after we place it
       { const hv=rec.overlay.querySelector(".hover-line"); if(hv) hv.style.display="none"; }
-      handleEditText(rec, clientToLocal(rec,e.clientX,e.clientY), e.clientX, e.clientY); return;
+      const ptHere=clientToLocal(rec,e.clientX,e.clientY);
+      if(selected && !(rec._lines && lineUnder(rec,ptHere))){
+        const was=selected; if(was._edit) was._edit.blur(); discardIfEmptyText(was); select(null); return;
+      }
+      const L0 = rec._lines && lineUnder(rec,ptHere);
+      if(!L0){ handleEditText(rec, ptHere, e.clientX, e.clientY); return; }
+      // on words: wait to see if this is a click (edit) or a drag (move the words)
+      const sx=e.clientX, sy=e.clientY; let dragging=false, tx=null, last=null, ox=0, oy=0;
+      const mv=ev=>{
+        last=ev;
+        if(!dragging && Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>4){
+          dragging=true; draggingAnno=true;
+          replaceLineWithText(rec, L0, L0.text, false).then(t=>{ tx=t; if(!tx) return; ox=tx.x; oy=tx.y; select(tx); textbar.classList.add("hide"); apply(); });
+        }
+        if(dragging) apply();
+      };
+      const apply=()=>{ if(!tx||!last) return; const p0=ptHere, p=clientToLocal(rec,last.clientX,last.clientY);
+        const sn=computeSnap(rec,tx, ox+(p.x-p0.x), oy+(p.y-p0.y)); tx.x=sn.x; tx.y=sn.y; renderAnno(tx); drawGuides(rec, sn.guides); };
+      const upH=()=>{
+        window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",upH); window.removeEventListener("pointercancel",upH);
+        if(!dragging){ handleEditText(rec, ptHere, sx, sy); return; }
+        const fin=()=>{ apply(); clearGuides(rec); draggingAnno=false; if(tx){ snapshot(); positionTextbar(); } };
+        if(tx) fin(); else { const iv=setInterval(()=>{ if(tx){ clearInterval(iv); fin(); } },30); setTimeout(()=>{ clearInterval(iv); draggingAnno=false; clearGuides(rec); },3000); }
+      };
+      window.addEventListener("pointermove",mv); window.addEventListener("pointerup",upH); window.addEventListener("pointercancel",upH);
+      return;
     }
     if(!CREATING.includes(tool)) return;        // creating tools may place on top of existing objects (e.g. text over whiteout)
     const start=clientToLocal(rec,e.clientX,e.clientY);
@@ -4142,18 +4254,7 @@ function bindPage(rec){
       // if a text box placed a moment ago was left empty, drop it instead of
       // leaving a ghost box behind when the user clicks to place the next one
       discardIfEmptyText(selected);
-      const a=makeAnno({type:"text",page:rec.index,x:start.x,y:start.y,w:180,h:0,
-                        fontSize:+fontRange.value,color:textColor(),font:docDefaultFont,bold:false,italic:false,text:""});
-      annos.push(a); renderAnno(a);
-      // stay on the Text tool so the next click places another box right away —
-      // matches how Stamp already behaves, instead of forcing Select each time
-      enterEdit(a);
-      // like Sejda: the box starts with "Type your text" already selected, so typing replaces it
-      { const ed=a._edit; a._ph=true; ed.textContent="Type your text";
-        const selAll=()=>{ if(!a._ph||!a._editing) return; const r=document.createRange(); r.selectNodeContents(ed); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); };
-        selAll(); requestAnimationFrame(selAll);
-        ed.addEventListener("input",()=>{ a._ph=false; }, {once:true}); positionTextbar(); }
-      snapshot(); return;
+      newTextAt(rec,start); return;
     }
     if(tool==="wstamp"||tool==="stamp"){
       // clicking an already-placed stamp brings its outline + handles back so it can
@@ -4820,7 +4921,7 @@ function drawGuides(rec, guides){
 function clearGuides(rec){ if(rec._guides) rec._guides.forEach(n=>n.remove()); rec._guides=[]; }
 
 function startMove(e,a){
-  if(tool!=="select" && selected!==a) return;     // creating tools place on top of existing objects — unless this one was just clicked to adjust it
+  if(tool!=="select" && tool!=="edittext" && selected!==a) return;     // creating tools place on top of existing objects — unless this one was just clicked to adjust it
   if(pinchActive) return;
   if(a.type==="text" && a._editing) return; // typing — let the caret work
   if(a.type==="field" && a._fill && !a._fill.readOnly) return; // filling a field — let the caret work
@@ -4847,7 +4948,7 @@ function startMove(e,a){
     clearGuides(rec);
     draggingAnno=false;
     if(moved){ snapshot(); positionTextbar(); updateFieldProps(); }
-    else if(a.type==="text" && wasSelected) enterEdit(a); // tap an already-selected text box → edit
+    else if(a.type==="text" && (wasSelected || tool==="edittext")){ enterEdit(a); caretAtPoint(a._edit,sx,sy); } // a click (no drag) on text → type at that spot
   };
   window.addEventListener("pointermove",move);
   window.addEventListener("pointerup",up);
@@ -6510,7 +6611,7 @@ $("#mergeInput").onchange=async e=>{
 
 /* Images → PDF lives on its own page; it can hand the result back here (see pendingImport at startup) */
 $("#i2pBtn").onclick=()=>window.open("images-to-pdf.html","_blank");
-if($("#i2pBtn2")) $("#i2pBtn2").onclick=()=>window.open("images-to-pdf.html","_blank");
+if(($("#i2pBtn2")||{})) ($("#i2pBtn2")||{}).onclick=()=>window.open("images-to-pdf.html","_blank");
 
 /* ---- word / date stamps: draw one or two lines into a .wst box ---- */
 function renderStampText(g, word, h){
