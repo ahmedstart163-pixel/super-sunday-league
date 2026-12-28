@@ -514,7 +514,7 @@
 
   /* ---------- Start screen (modern) ---------- */
   .empty{background:linear-gradient(180deg,#f7f9fc 0%,#eef2f8 100%); overflow:auto; place-items:start center; padding:42px 24px}
-  .start{width:min(1040px,100%); display:flex; flex-direction:column; align-items:stretch}
+  .start{width:min(900px,100%); display:flex; flex-direction:column; align-items:stretch}
   .drop{width:auto; border:2px dashed #c9d5e6; border-radius:20px; padding:44px 30px 30px; box-shadow:0 10px 30px rgba(15,36,68,.07); background:#fff}
   .drop:hover{border-color:#9fb4d3}
   .drop.dragover{border-color:#ffcb05; background:#fffdf3}
@@ -528,8 +528,8 @@
   .drop .privacy{margin-top:22px; font-size:12.5px; color:#5b6880}
   .drop .privacy svg{width:15px; height:15px; stroke:#1f9d4d; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
   .quick-h{margin:30px 4px 12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7b879c}
-  .quick{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
-  @media (max-width:1000px){ .quick{grid-template-columns:repeat(2,1fr)} }
+  .quick{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  @media (max-width:720px){ .quick{grid-template-columns:1fr !important} }
   .topbar #navRemoveBgBtn{display:none !important}   /* lives on the start screen now; selected images keep "Remove background" in their own bar */
   .quick button{display:grid; grid-template-columns:44px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-align:left; background:#fff; border:1px solid #e2e8f1; border-radius:14px; padding:14px; cursor:pointer; font-family:inherit; transition:border-color .12s, box-shadow .12s, transform .12s}
   .quick button:hover{border-color:var(--c); box-shadow:0 8px 20px rgba(15,36,68,.08); transform:translateY(-2px)}
@@ -1507,14 +1507,9 @@
     </div>
     <div class="quick-h">Or start with</div>
     <div class="quick">
-      <button data-start="edit" style="--c:#2563eb;--t:#e8f0fe"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><b>Edit text</b><span>Change words right on the page</span></button>
-      <button data-start="sign" style="--c:#c98a00;--t:#fff6d6"><svg viewBox="0 0 24 24"><path d="M3 17c3-1 4-9 7-9s0 9 3 9 3-4 5-4 2 2 3 2"/><path d="M3 21h18"/></svg><b>Fill &amp; sign</b><span>Forms, dates and signatures</span></button>
       <button data-start="i2p" style="--c:#7c4dcc;--t:#f1eafd"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="13" rx="2"/><path d="M3 15l4-4 4 4 2-2 3 3"/><path d="M8 3h11a2 2 0 012 2v11"/></svg><b>Images to PDF</b><span>Combine photos into one file</span></button>
-      <button data-start="scan" style="--c:#2f9790;--t:#e3f4f2"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M4 12h16"/></svg><b>Scan</b><span>Use your camera</span></button>
-      <button data-start="organize" style="--c:#d9822b;--t:#fdeedd"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>Organize pages</b><span>Reorder, rotate, delete</span></button>
       <button data-start="compress" style="--c:#d14b6a;--t:#fde8ed"><svg viewBox="0 0 24 24"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg><b>Compress</b><span>Make the file smaller</span></button>
       <button data-start="removebg" style="--c:#0e8fb8;--t:#e2f5fb"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Remove background</b><span>Erase the background of a photo</span></button>
-      <button data-start="reader" style="--c:#4b5b78;--t:#eceff5"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2z"/><path d="M22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg><b>Reader</b><span>Open government (XFA) forms</span></button>
     </div>
   </div>
 </div>
