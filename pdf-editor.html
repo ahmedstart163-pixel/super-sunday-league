@@ -1148,6 +1148,78 @@
   .anno.field.fld-text.selected{border:1px solid #2563eb; background:transparent}
 
   .i2p-link{display:block; margin:12px auto 0; background:none; border:0; color:#2563eb; font-weight:600; font-size:14px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+
+/* Majd visual theme */
+:root{--navy:#102443;--ink:#142846;--paper:#eff3fa;--line:#d8e1ef;--tint:#eaf1ff;--r-md:10px;--r-lg:16px;--shadow-lg:0 16px 54px #11264824}
+.topbar{box-shadow:0 2px 9px #172c5008;border-color:#dce4f1}
+.topbar .brand{background:white;border-right:1px solid var(--line);gap:9px}
+.topbar .brand-name{color:var(--navy);letter-spacing:-.5px}
+.topbar .brand small{color:#556680;letter-spacing:1.25px}
+.topbar .tbtn{color:#314362;font-size:13px}
+.topbar .tbtn .ic{color:#415879}
+.topbar .tbtn:hover,.topbar .tbtn.active{background:var(--tint);color:#194dcc}
+.topbar #openBtn{background:#edf3ff;border-color:#d5e2ff;color:#1f4cb7;margin-right:6px;gap:0}
+.topbar #openBtn:hover{background:#dce9ff}
+.topbar .tbtn.primary{background:#214fcb;border-color:#214fcb;font-size:14px}
+.topbar .tbtn.primary:disabled{opacity:1;background:#e9eef6;border-color:#e9eef6;color:#657695}
+.topbar #downloadCaret:disabled{color:#657695}
+#empty{top:62px;bottom:0;left:0;right:0;background:#f2f5fb;padding:clamp(28px,7vh,82px) 5vw;grid-template-columns:minmax(0,1fr)}
+.start{width:min(1040px,100%);min-width:0}
+#drop{position:relative;isolation:isolate;overflow:hidden;border:0;text-align:left;background:radial-gradient(ellipse at 93% 30%,#2b5099 0%,transparent 56%),linear-gradient(115deg,#0c1c38,#16356a);border-radius:26px;padding:clamp(48px,5vw,68px) 5.6%;box-shadow:0 15px 30px -16px #102e6370}
+#drop:after{content:"";position:absolute;top:3%;right:2%;bottom:3%;width:39%;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzIwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icCIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkY2U5ZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5MWJiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MDY1Y2YiLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxjaXJjbGUgY3g9IjE4MSIgY3k9IjE2MCIgcj0iMTQ3IiBzdHJva2U9IiNiNWNlZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNyIvPgo8Y2lyY2xlIGN4PSIxODEiIGN5PSIxNjAiIHI9IjEyNSIgZmlsbD0iIzlmYmZmZiIgb3BhY2l0eT0iLjEyIi8+CjxyZWN0IHg9Ijg5IiB5PSI1MCIgd2lkdGg9IjE3MyIgaGVpZ2h0PSIyMjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNiKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDE3NSAxNjIpIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDggMTg1IDE2MCkiPgo8cGF0aCBkPSJNMTExIDQxSDIyNkwyNzIgODdWMjUxUTI3MiAyNjUgMjU4IDI2NUgxMTFROTcgMjY1IDk3IDI1MVY1NVE5NyA0MSAxMTEgNDEiIGZpbGw9InVybCgjcCkiLz4KPHBhdGggZD0iTTIyNiA0MVY3NVEyMjYgODcgMjM4IDg3SDI3MiIgZmlsbD0iI2FhYzhmYiIvPgo8cmVjdCB4PSIxMjIiIHk9Ijc5IiB3aWR0aD0iNjUiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMjEzZjc2Ii8+CjxwYXRoIHN0cm9rZT0iI2JkY2VlOSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xMjUgMTE2SDI0NE0xMjUgMTM0SDIyNU0xMjUgMTUySDI0MU0xMjUgMTcwSDE5MSIvPgo8cGF0aCBkPSJNMTIyIDIzNUgyNDIiIHN0cm9rZT0iI2EwYjZkYyIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMjMgMjI1QzE0NSAyMjMgMTgwIDE4MSAxNjQgMTg0UzEyNiAyNDMgMTYxIDIxOFMxNjYgMjM5IDE4OSAyMTVRMjAyIDIwMyAxOTkgMjE4TDIyNiAyMDlNMTQyIDIyOUwyMjMgMjIwIiBzdHJva2U9IiMzMDViZGQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgyIDEyOCkgcm90YXRlKDM2KSI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIxMTUiIHJ4PSI3IiBmaWxsPSIjZmZjYTM1Ii8+PHBhdGggZmlsbD0iI2ViOTgxOSIgZD0iTTE2IDE3SDI0VjExMEgxNloiLz48cGF0aCBmaWxsPSIjMjMzNDU5IiBkPSJNMCAxMkgyNFYxOUgwWiIvPjxwYXRoIGZpbGw9IiNmZmU0YWYiIGQ9Ik0wIDEwOEgyNEwxMiAxMzZaIi8+PHBhdGggZmlsbD0iIzEwMjc0OSIgZD0iTTcgMTI0SDE3TDEyIDEzNloiLz4KPC9nPgo8ZyBmaWxsPSIjZmZkMjU3Ij48cGF0aCBkPSJNNTkgMzRRNjEgNTAgNzggNTNRNjEgNTUgNTkgNzJRNTYgNTUgNDAgNTNRNTYgNTAgNTkgMzRNMzA2IDgxUTMwOCA5MSAzMTggOTNRMzA4IDk1IDMwNiAxMDVRMzA0IDk1IDI5NCA5M1EzMDQgOTEgMzA2IDgxIi8+PGNpcmNsZSBjeD0iNTQiIGN5PSIyMzciIHI9IjUiLz48L2c+Cjwvc3ZnPgo=") center/contain no-repeat;z-index:-1;pointer-events:none}
+#drop.dragover{box-shadow:inset 0 0 0 4px #ffca35,0 0 0 6px #ffca3540}
+#drop .drop-ic{display:none}
+#drop h1{font-size:clamp(28px,3.55vw,44px);letter-spacing:-.045em;line-height:1.14;font-weight:750;color:white;margin-bottom:13px}
+#drop p{font-size:clamp(14px,1.35vw,17px);color:#dae6fd;margin-bottom:28px}
+#drop .cta{padding:15px 28px;border-radius:12px;color:#102443;background:#ffcf3d;box-shadow:0 4px 12px #07163640;font-size:16px;transition:transform .16s,background .16s}
+#drop .cta svg{stroke:currentColor;width:20px;height:20px}
+#drop .cta:hover{background:#ffdd70;transform:translateY(-2px)}
+#drop .privacy{justify-content:flex-start;color:#c6d6ef;font-size:12.5px;margin-top:21px;gap:8px}
+#drop .privacy svg{stroke:#73e5c5;flex:none}
+.quick-h{font-size:17px;font-weight:700;letter-spacing:-.3px;text-transform:none;margin:34px 0 16px;color:var(--ink)}
+.quick{gap:18px}
+.quick button{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:22px;border:1px solid #dbe3ef;border-radius:18px;box-shadow:0 4px 10px #172c5006}
+.quick button:after{content:"";position:absolute;right:24px;top:39px;width:8px;height:8px;border:solid #8393ac;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.quick button:hover:after{border-color:var(--c)}
+.quick button svg{width:46px;height:46px;margin-bottom:16px;border-radius:14px;stroke-width:1.8}
+.quick b{font-size:17px;letter-spacing:-.35px}
+.quick span{font-size:13px;color:#566985;margin-top:5px}
+.editnav{background:#f8faff}
+.enav,.tool,.menu button{border-radius:9px}
+.enav.active,.tool.active{background:#214fcb;box-shadow:0 2px 5px #102e6320}
+.stage{background-color:#e6ecf5}
+.pagesidebar{border-color:#ced9ea}
+.modal-bg{background:rgba(8,23,48,.48);backdrop-filter:blur(4px)}
+.modal-bg>.modal,.dialog,.menu{border-radius:16px;box-shadow:var(--shadow-lg)}
+.modal-bg .head,.dialog .head{background:#f6f9fe;color:#122749}
+.topbar button:focus-visible,.quick button:focus-visible,#drop button:focus-visible{outline:3px solid #609fff;outline-offset:3px}
+@media(max-width:1080px){.topbar .tbtn:not(.primary):not(#openBtn) .lbl{display:none}.topbar{overflow-x:auto}.quick{gap:12px}.quick button{padding:17px}}
+@media(max-width:900px){#drop:after{width:33%}.quick b{font-size:15px}}
+@media(max-width:720px){
+ #empty{top:56px;padding:20px 4vw 30px}
+ #drop{text-align:center;padding:24px 16px;border-radius:20px}
+ #drop:after{display:none}
+ #drop .drop-ic{display:grid;background:#ffffff17;width:48px;height:48px;border-radius:15px;box-shadow:none;margin-bottom:15px}
+ #drop .drop-ic svg{width:23px;height:23px}
+ #drop h1{font-size:clamp(21px,6vw,30px);margin-bottom:9px}
+ #drop p{max-width:310px;margin:0 auto 18px}
+ #drop .privacy{justify-content:center;margin:17px auto 0;max-width:288px;font-size:11.5px;line-height:1.5}
+ .quick-h{margin:23px 2px 12px}
+ .quick button{display:grid;align-items:center;padding:15px 32px 15px 14px;border-radius:14px}
+ .quick button svg{margin:0;width:44px;height:44px}
+ .quick button:after{right:17px;top:calc(50% - 5px)}
+ .quick span{font-size:12px;margin-top:3px}
+ .topbar .tbtn{padding:7px}.topbar .tbtn.primary{padding:8px;font-size:12px}.topbar #openBtn{padding:8px;margin-right:0}
+}
+.topbar #homeBtn{background:#fff4ce;border-color:#ffebaa}
+.topbar .toolgroup{flex-wrap:nowrap;gap:0;flex:none}
+.topbar{scrollbar-width:none}
+.topbar::-webkit-scrollbar{height:0}
+@media(max-width:440px){
+ .topbar .brand{margin-right:0;padding:0 5px}
+ .topbar #homeBtn,.topbar .tbtn:not(.primary){padding:7px 5px}
+ .topbar #downloadCaret{padding:8px 6px!important}
+}
 </style>
 </head>
 <body>
