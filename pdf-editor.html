@@ -1220,6 +1220,82 @@
  .topbar #homeBtn,.topbar .tbtn:not(.primary){padding:7px 5px}
  .topbar #downloadCaret{padding:8px 6px!important}
 }
+
+#drop .cta::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:26px}
+#drop .cta:hover{transform:none}
+#drop .cta:focus-visible{outline-color:white}
+#drop{outline:2px dashed #acc9ff80;outline-offset:-12px}
+#drop:hover{outline-color:#ffcf3d}
+body.pdf-drag::after{content:"Drop your PDF to open it";position:fixed;top:0;bottom:0;left:0;right:0;z-index:2147483647;pointer-events:none;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(11,31,65,.92);color:white;font-size:clamp(24px,4vw,48px);font-weight:700;outline:3px dashed #ffcf3d;outline-offset:-18px}
+
+/* Navigation */
+#topbar{padding:0 clamp(12px,3vw,52px);background:#fff;border-bottom:1px solid #d8e1ef;box-shadow:0 2px 10px #182c4806;gap:4px}
+#topbar .brand{padding:0;margin:0 20px 0 0;border:0;gap:10px}
+#topbar .brand .logo{width:38px;height:38px}
+#topbar .brand-name{font-size:21px;letter-spacing:-.75px}
+#topbar .brand small{font-size:9px;letter-spacing:1.5px;color:#51627d}
+#topbar .filename:empty{display:none}
+#topbar .spacer{display:none}
+#topbar .tbtn{height:38px;justify-content:center;align-items:center;flex:none;white-space:nowrap;padding:0 13px;font-size:14px;font-weight:600;gap:5px;transition:background .15s,color .15s}
+#topbar .tbtn:not(.primary):not(#openBtn){color:#42536c;background:transparent;border:0;box-shadow:none}
+#topbar .tbtn .ic{color:inherit}
+#topbar .tbtn .ic svg{width:18px;height:18px;stroke:currentColor}
+#topbar #homeBtn{gap:8px}
+#topbar #pagesBtn.hide~#homeBtn{margin-left:auto;color:#1646af;background:#eaf1ff}
+#topbar .tbtn:not(.primary):not(#openBtn):hover,#topbar #pagesBtn.hide~#homeBtn:hover{background:#eff4fc;color:#123c91}
+#topbar #pagesBtn.hide~.toolgroup{display:none}
+#topbar #openBtn{gap:0;margin-right:8px;border:1px solid #cbd7e9;background:white;color:#142949;padding:0 16px}
+#topbar #openBtn:before{content:"";width:18px;height:18px;margin-right:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23395685' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 18V6q0-2 2-2h5l3 3h7q2 0 2 2v2M2 19l3-8h18l-3 9H3z'/%3E%3C/svg%3E") center/contain no-repeat}
+#topbar #pagesBtn.hide~#openBtn{background:#11294e;color:white;margin-right:0;border-color:#11294e;box-shadow:0 2px 4px #11294e1c}
+#topbar #pagesBtn.hide~#openBtn:before{filter:brightness(0) invert(1)}
+#topbar #openBtn:hover{background:#edf3ff}
+#topbar #pagesBtn.hide~#openBtn:hover{background:#214178}
+#topbar .toolgroup{border:0!important;box-shadow:none}
+#topbar .primary{background:#194cc6;border-color:#194cc6}
+#topbar .primary:hover{background:#123b9f}
+#topbar #downloadBtn{border-radius:9px 0 0 9px!important}
+#topbar #downloadCaret{border-radius:0 9px 9px 0!important}
+#topbar #pagesBtn:not(.hide)~#organizeTop,#topbar #pagesBtn:not(.hide)~#scanBtn{display:none}
+#editNav{padding:0 16px;background:white;gap:6px;border-bottom:1px solid #dbe3f0}
+#editNav .enav{height:43px;color:#475974;font-size:13px;border-radius:0;padding:0 15px}
+#editNav .enav.active{background:#f1f6ff;box-shadow:inset 0 -3px #245ad1;color:#1646af}
+#editNav .enav svg{stroke:currentColor;width:17px;height:17px}
+#editNav .enav:hover{color:#1646af;background:#f1f6ff}
+@media(min-width:821px){
+ #topbar #pagesBtn.hide~.tbtn .lbl{display:inline}
+ #topbar #pagesBtn.hide~#openBtn{height:40px;padding:0 19px}
+}
+@media(max-width:1080px){
+ #topbar{padding:0 12px;gap:2px}
+ #topbar .brand{margin-right:8px}
+ #topbar .tbtn{padding:0 9px;font-size:13px}
+}
+@media(max-width:820px){
+ #topbar .brand-text{display:flex}
+ #topbar .brand .logo{width:32px;height:32px}
+ #topbar .brand-name{font-size:18px}
+ #topbar .brand{margin-right:4px;gap:6px}
+ #topbar #homeBtn .lbl{display:none!important}
+ #topbar .tbtn{padding:0 8px;height:36px}
+ #topbar #openBtn{padding:0 11px;margin-right:3px}
+ #topbar #openBtn:before{margin-right:5px;width:16px}
+ #editNav{padding:0 6px;gap:0}
+ #editNav .enav{padding:0 10px}
+}
+@media(max-width:600px){
+ #topbar{padding:0 7px;gap:1px}
+ #topbar .tbtn{padding:0 7px}
+ #topbar #openBtn{padding:0 9px}
+ #topbar #pagesBtn:not(.hide)~#openBtn:before{display:none}
+ #topbar:has(#pagesBtn:not(.hide)) .brand-text{display:none}
+ #topbar #downloadCaret{padding:0 6px!important}
+ #topbar .primary{font-size:12px}
+ #editNav .enav{flex:1;flex-direction:column;justify-content:center;gap:3px;height:51px;font-size:10px;padding:0 5px}
+}
+@media(max-width:365px){
+ #topbar .brand-text,#topbar #openBtn:before{display:none}
+ #topbar .tbtn{padding:0 6px}
+}
 </style>
 </head>
 <body>
@@ -1573,8 +1649,8 @@
     <div class="drop" id="drop">
       <div class="drop-ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></div>
       <h1>Edit, sign &amp; fill any PDF</h1>
-      <p>Drop a PDF here, or choose one from your computer.</p>
-      <button class="cta" id="openBtn2"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>Choose a PDF</button>
+      <p>Drag and drop a PDF anywhere on this screen.</p>
+      <button class="cta" id="openBtn2"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>Click to browse</button>
       <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3 7-7 9-4-2-7-4-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Your PDF stays on your computer — nothing is uploaded.</div>
     </div>
     <div class="quick-h">Or start with</div>
@@ -2199,14 +2275,34 @@ $("#fileInput").onchange = e => { if(e.target.files[0]) loadFile(e.target.files[
 }
 
 const empty=$("#empty"), drop=$("#drop");
-["dragenter","dragover"].forEach(ev=>empty.addEventListener(ev,e=>{e.preventDefault(); e.stopPropagation(); drop.classList.add("dragover"); empty.classList.add("dragover");}));
-["dragleave","drop"].forEach(ev=>empty.addEventListener(ev,e=>{e.preventDefault(); e.stopPropagation(); drop.classList.remove("dragover"); empty.classList.remove("dragover");}));
-empty.addEventListener("drop",e=>{
-  const f=[...e.dataTransfer.files].find(f=>f.type==="application/pdf");
-  if(f) loadFile(f); else toast("Please drop a PDF file.",true);
+// Accept files across the whole start screen, including the top bar.
+function canDropPDF(){
+  return empty.style.display!=="none" && $("#removeWorkspace").classList.contains("hide")
+    && !document.querySelector(".modal-bg:not(.hide), #bgRemoveModal:not(.hide)");
+}
+function endPDFDrag(){ document.body.classList.remove("pdf-drag"); }
+for(const eventName of ["dragenter","dragover"]){
+  window.addEventListener(eventName,e=>{
+    if(!canDropPDF() || !Array.from(e.dataTransfer?.types || []).includes("Files")) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect="copy";
+    document.body.classList.add("pdf-drag");
+  });
+}
+window.addEventListener("dragleave",e=>{
+  if(!e.relatedTarget) endPDFDrag();
 });
-// also prevent the browser from navigating away if a file is dropped just outside the card
-["dragover","drop"].forEach(ev=>window.addEventListener(ev,e=>{ if($("#empty").style.display!=="none") e.preventDefault(); }));
+window.addEventListener("dragend",endPDFDrag);
+window.addEventListener("blur",endPDFDrag);
+window.addEventListener("drop",e=>{
+  endPDFDrag();
+  if(empty.style.display==="none") return;
+  e.preventDefault();
+  if(!canDropPDF() || !e.dataTransfer?.files.length) return;
+  const file=Array.from(e.dataTransfer.files).find(f=>f.type==="application/pdf" || (!f.type && /\.pdf$/i.test(f.name)));
+  if(!file){ toast("Please drop a PDF file.",true); return; }
+  loadFile(file.type ? file : new File([file],file.name,{type:"application/pdf"}));
+});
 
 async function loadFile(file){
   if(file.type!=="application/pdf"){ toast("That's not a PDF.",true); return; }
